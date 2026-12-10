@@ -1,0 +1,6 @@
+# Databricks Apps runtime: Python 3.11. Pinned (same versions proven on the pharma-mfg-command-center app).
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+databricks-sdk==0.173.0
+psycopg[binary]==3.2.13
+psycopg-pool==3.2.8

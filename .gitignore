@@ -1,0 +1,9 @@
+.databricks/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+/tmp/
+# app/static is the built UI and MUST ship (databricks sync honours .gitignore) — do not ignore it

@@ -1,0 +1,1870 @@
+{
+ "source": "lakebase",
+ "as_of": "2026-12-09T08:00:00Z",
+ "degraded_reason": null,
+ "catalog": "onhand_inventory_lb",
+ "schemas": [],
+ "lakebase": {
+  "schema": "oit",
+  "tier": "lakebase",
+  "tables": [
+   {
+    "name": "site",
+    "full_name": "oit.site",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Manufacturing sites of the network (master data from ERP plant records).",
+    "row_count": 6,
+    "primary_key": [
+     "site_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site key, e.g. S-RAL"
+     },
+     {
+      "name": "site_code",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Three-letter site code"
+     },
+     {
+      "name": "name",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site display name"
+     },
+     {
+      "name": "city",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "City"
+     },
+     {
+      "name": "country",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Country"
+     },
+     {
+      "name": "site_type",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Manufacturing type (oral solids, sterile fill-finish, API, biologics, devices, packaging)"
+     },
+     {
+      "name": "timezone",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "IANA time zone of the site"
+     }
+    ],
+    "domain": "network"
+   },
+   {
+    "name": "supplier",
+    "full_name": "oit.supplier",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Approved suppliers and their quoted lead times.",
+    "row_count": 10,
+    "primary_key": [
+     "supplier_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "supplier_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Supplier key"
+     },
+     {
+      "name": "name",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Supplier name"
+     },
+     {
+      "name": "country",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Supplier country"
+     },
+     {
+      "name": "lead_time_days",
+      "type": "INTEGER",
+      "nullable": false,
+      "comment": "Quoted lead time in days"
+     },
+     {
+      "name": "contact_email",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Supplier order desk (synthetic, reserved example.com domain)"
+     }
+    ],
+    "domain": "network"
+   },
+   {
+    "name": "material",
+    "full_name": "oit.material",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Material master: APIs, excipients, packaging components, process consumables and MRO spares.",
+    "row_count": 33,
+    "primary_key": [
+     "material_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material key"
+     },
+     {
+      "name": "sku",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "ERP material number"
+     },
+     {
+      "name": "description",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material description"
+     },
+     {
+      "name": "category",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material category (routing of alerts can differ per category)"
+     },
+     {
+      "name": "uom",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Base unit of measure"
+     },
+     {
+      "name": "unit_cost",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Standard cost per unit (USD)"
+     },
+     {
+      "name": "criticality",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "ABC criticality (A = line-stopping)"
+     },
+     {
+      "name": "gmp_critical",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "comment": "GMP-relevant material (quality-released lots only)"
+     },
+     {
+      "name": "default_supplier_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Default approved supplier"
+     }
+    ],
+    "domain": "network"
+   },
+   {
+    "name": "contact",
+    "full_name": "oit.contact",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "People who receive inventory emails or approve replenishment (planners, supply chain managers, site directors).",
+    "row_count": 21,
+    "primary_key": [
+     "contact_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "contact_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Contact key"
+     },
+     {
+      "name": "full_name",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Full name"
+     },
+     {
+      "name": "email",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email address (lower case); real delivery needs a workspace user"
+     },
+     {
+      "name": "title",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Job title"
+     },
+     {
+      "name": "phone",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Phone"
+     },
+     {
+      "name": "active",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "comment": "Receives email when true"
+     },
+     {
+      "name": "updated_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Last changed by"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "routing"
+   },
+   {
+    "name": "site_responsibility",
+    "full_name": "oit.site_responsibility",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Who is responsible for what at each site: the respective person an email goes to.",
+    "row_count": 21,
+    "primary_key": [
+     "site_id",
+     "category",
+     "responsibility"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "category",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material category, or * for every category at the site"
+     },
+     {
+      "name": "responsibility",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "ALERT_OWNER (gets below-threshold emails), APPROVER (approves replenishment), ESCALATION (critical / stockout copy)"
+     },
+     {
+      "name": "contact_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "The responsible contact"
+     },
+     {
+      "name": "updated_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Last changed by"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "routing"
+   },
+   {
+    "name": "inventory_position",
+    "full_name": "oit.inventory_position",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "On-hand stock per site and material (the live balance every movement updates).",
+    "row_count": 48,
+    "primary_key": [
+     "site_id",
+     "material_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material"
+     },
+     {
+      "name": "storage_location",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Warehouse storage location"
+     },
+     {
+      "name": "on_hand",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Unrestricted stock on hand"
+     },
+     {
+      "name": "allocated",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Reserved for released work orders"
+     },
+     {
+      "name": "quarantine",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Under QC hold (not usable, not in on_hand)"
+     },
+     {
+      "name": "last_movement_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Time of the last movement"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "inventory"
+   },
+   {
+    "name": "inventory_threshold",
+    "full_name": "oit.inventory_threshold",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Planner-governed thresholds per position: safety stock, reorder point, max level and the replenishment policy.",
+    "row_count": 48,
+    "primary_key": [
+     "site_id",
+     "material_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material"
+     },
+     {
+      "name": "safety_stock",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Below this the position is CRITICAL"
+     },
+     {
+      "name": "reorder_point",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "At or below this the position is LOW and the owner is emailed"
+     },
+     {
+      "name": "max_level",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Order-up-to level; above it the position is OVERSTOCK"
+     },
+     {
+      "name": "min_order_qty",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Supplier minimum order quantity"
+     },
+     {
+      "name": "order_multiple",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Order in multiples of (pallet / bag size)"
+     },
+     {
+      "name": "lead_time_days",
+      "type": "INTEGER",
+      "nullable": false,
+      "comment": "Replenishment lead time used for need-by dates and stockout risk"
+     },
+     {
+      "name": "replenishment_mode",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "AUTO_SUBMIT, SUGGEST (draft for the owner) or NOTIFY_ONLY"
+     },
+     {
+      "name": "version",
+      "type": "INTEGER",
+      "nullable": false,
+      "comment": "Optimistic-lock version"
+     },
+     {
+      "name": "updated_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Last changed by"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "inventory"
+   },
+   {
+    "name": "inventory_movement",
+    "full_name": "oit.inventory_movement",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Append-only stock ledger: goods issues (MES), goods receipts (ERP), adjustments and cycle counts (WMS).",
+    "row_count": 2715,
+    "primary_key": [
+     "movement_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "movement_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "comment": "Movement key"
+     },
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material"
+     },
+     {
+      "name": "movement_type",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "GOODS_ISSUE, GOODS_RECEIPT, ADJUSTMENT or CYCLE_COUNT"
+     },
+     {
+      "name": "qty",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Signed quantity (issues negative)"
+     },
+     {
+      "name": "on_hand_after",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "On hand after the movement"
+     },
+     {
+      "name": "reference",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Work order, PO or count document"
+     },
+     {
+      "name": "source",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Originating system: MES, ERP, WMS, APP, SIMULATOR or SEED"
+     },
+     {
+      "name": "actor",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "User or system that posted it"
+     },
+     {
+      "name": "note",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Free-text note"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Posting time"
+     }
+    ],
+    "domain": "inventory"
+   },
+   {
+    "name": "inventory_alert",
+    "full_name": "oit.inventory_alert",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Below-threshold alerts: one open alert per position, escalated when it worsens, resolved when stock recovers.",
+    "row_count": 56,
+    "primary_key": [
+     "alert_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "alert_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Alert number, e.g. AL-2051"
+     },
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material"
+     },
+     {
+      "name": "severity",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "LOW, CRITICAL or STOCKOUT (worst seen while open)"
+     },
+     {
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "OPEN, ACKNOWLEDGED or RESOLVED"
+     },
+     {
+      "name": "opened_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Opened at"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     },
+     {
+      "name": "escalated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "When the severity last worsened"
+     },
+     {
+      "name": "on_hand_at_open",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Usable stock when the alert opened"
+     },
+     {
+      "name": "reorder_point",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Reorder point at open"
+     },
+     {
+      "name": "safety_stock",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Safety stock at open"
+     },
+     {
+      "name": "days_of_cover",
+      "type": "DOUBLE",
+      "nullable": true,
+      "comment": "Days of cover at open"
+     },
+     {
+      "name": "projected_stockout_date",
+      "type": "DATE",
+      "nullable": true,
+      "comment": "Projected stockout date at open"
+     },
+     {
+      "name": "recommended_qty",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Recommended order quantity at open"
+     },
+     {
+      "name": "request_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Linked replenishment request (logical link)"
+     },
+     {
+      "name": "acknowledged_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Acknowledged by"
+     },
+     {
+      "name": "acknowledged_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Acknowledged at"
+     },
+     {
+      "name": "ack_note",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Acknowledgement note"
+     },
+     {
+      "name": "resolved_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Resolved at"
+     },
+     {
+      "name": "resolution",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "How it was resolved"
+     }
+    ],
+    "domain": "alerts"
+   },
+   {
+    "name": "replenishment_request",
+    "full_name": "oit.replenishment_request",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Replenishment requests: DRAFT → SUBMITTED → ORDERED (PO in ERP) → RECEIVED, or REJECTED / CANCELLED.",
+    "row_count": 55,
+    "primary_key": [
+     "request_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "request_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Request number, e.g. RR-10042"
+     },
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Material"
+     },
+     {
+      "name": "qty",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Requested quantity"
+     },
+     {
+      "name": "recommended_qty",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Order-up-to recommendation when raised"
+     },
+     {
+      "name": "unit_cost",
+      "type": "DOUBLE",
+      "nullable": false,
+      "comment": "Standard cost per unit when raised"
+     },
+     {
+      "name": "supplier_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Supplier"
+     },
+     {
+      "name": "need_by_date",
+      "type": "DATE",
+      "nullable": true,
+      "comment": "Need-by date"
+     },
+     {
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "DRAFT, SUBMITTED, ORDERED, RECEIVED, REJECTED or CANCELLED"
+     },
+     {
+      "name": "trigger",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "AUTO_THRESHOLD, SUGGESTED or MANUAL"
+     },
+     {
+      "name": "alert_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Alert that triggered it"
+     },
+     {
+      "name": "requested_by",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Requester (user or tracker)"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Created at"
+     },
+     {
+      "name": "submitted_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Submitted for approval at"
+     },
+     {
+      "name": "decided_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Approver / rejecter"
+     },
+     {
+      "name": "decided_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Decision time"
+     },
+     {
+      "name": "decision_note",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Decision note"
+     },
+     {
+      "name": "po_number",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Purchase order issued in ERP (simulated)"
+     },
+     {
+      "name": "ordered_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "PO issued at"
+     },
+     {
+      "name": "expected_receipt_date",
+      "type": "DATE",
+      "nullable": true,
+      "comment": "Expected goods receipt"
+     },
+     {
+      "name": "received_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Goods received at"
+     },
+     {
+      "name": "received_qty",
+      "type": "DOUBLE",
+      "nullable": true,
+      "comment": "Quantity received"
+     },
+     {
+      "name": "note",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Requester note"
+     },
+     {
+      "name": "version",
+      "type": "INTEGER",
+      "nullable": false,
+      "comment": "Optimistic-lock version"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "replenishment"
+   },
+   {
+    "name": "notification",
+    "full_name": "oit.notification",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Email outbox: every email the tracker sends (or simulates), with the rows the Databricks SQL alert renders.",
+    "row_count": 110,
+    "primary_key": [
+     "notification_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "notification_id",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email number, e.g. EM-30112"
+     },
+     {
+      "name": "kind",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "LOW_STOCK, CRITICAL_STOCK, STOCKOUT, ESCALATION, REPLENISHMENT_* or TEST"
+     },
+     {
+      "name": "channel_group",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "stock or replenishment: which Databricks SQL alert sends it"
+     },
+     {
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "PENDING, DISPATCHING, SENT, SIMULATED or FAILED"
+     },
+     {
+      "name": "channel",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "DATABRICKS_SQL_ALERT, OUTBOX or SEED"
+     },
+     {
+      "name": "subject",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email subject (in-app preview)"
+     },
+     {
+      "name": "body_html",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Rendered email body (in-app preview)"
+     },
+     {
+      "name": "intended_recipient",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "The responsible person's email"
+     },
+     {
+      "name": "intended_name",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "The responsible person's name"
+     },
+     {
+      "name": "delivered_to",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Where it was actually delivered (redirect / direct)"
+     },
+     {
+      "name": "reason",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Why it was simulated, redirected or failed"
+     },
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Material"
+     },
+     {
+      "name": "alert_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Alert"
+     },
+     {
+      "name": "request_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Replenishment request"
+     },
+     {
+      "name": "batch_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Dispatch batch (one email per recipient batch)"
+     },
+     {
+      "name": "job_run_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Databricks job run that evaluated the SQL alert"
+     },
+     {
+      "name": "run_url",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Job run page"
+     },
+     {
+      "name": "error",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Last delivery error"
+     },
+     {
+      "name": "attempts",
+      "type": "INTEGER",
+      "nullable": false,
+      "comment": "Delivery attempts"
+     },
+     {
+      "name": "dispatch_after",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Earliest next delivery attempt"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Queued at"
+     },
+     {
+      "name": "sent_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Delivered (or simulated) at"
+     },
+     {
+      "name": "row_event",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: event"
+     },
+     {
+      "name": "row_site",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: site"
+     },
+     {
+      "name": "row_material",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: material"
+     },
+     {
+      "name": "row_stock",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: usable on hand"
+     },
+     {
+      "name": "row_threshold",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: reorder point / safety stock"
+     },
+     {
+      "name": "row_cover",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: days of cover"
+     },
+     {
+      "name": "row_request",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: replenishment"
+     },
+     {
+      "name": "row_link",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Email table: deep link into the tracker"
+     }
+    ],
+    "domain": "alerts"
+   },
+   {
+    "name": "activity_event",
+    "full_name": "oit.activity_event",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Activity feed: what the tracker did and why (alerts, emails, requests, movements, settings).",
+    "row_count": 167,
+    "primary_key": [
+     "event_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "event_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "comment": "Event key"
+     },
+     {
+      "name": "occurred_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "When"
+     },
+     {
+      "name": "kind",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Event kind, e.g. alert.opened"
+     },
+     {
+      "name": "title",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Headline"
+     },
+     {
+      "name": "detail",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Detail"
+     },
+     {
+      "name": "actor",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Who or what"
+     },
+     {
+      "name": "severity",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "info, success, warning or danger"
+     },
+     {
+      "name": "entity",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Entity type"
+     },
+     {
+      "name": "entity_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Entity id"
+     },
+     {
+      "name": "site_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Site"
+     },
+     {
+      "name": "material_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Material"
+     }
+    ],
+    "domain": "governance"
+   },
+   {
+    "name": "audit_event",
+    "full_name": "oit.audit_event",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "Append-only audit trail of governed changes (thresholds, routing, contacts, settings, admins, request decisions).",
+    "row_count": 0,
+    "primary_key": [
+     "event_id"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "event_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "comment": "Audit key"
+     },
+     {
+      "name": "occurred_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "When"
+     },
+     {
+      "name": "actor",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Who"
+     },
+     {
+      "name": "action",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "What, e.g. threshold.update"
+     },
+     {
+      "name": "entity",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Entity type"
+     },
+     {
+      "name": "entity_id",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Entity id"
+     },
+     {
+      "name": "reason",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Why (required for governed changes)"
+     },
+     {
+      "name": "before_value",
+      "type": "JSONB",
+      "nullable": true,
+      "comment": "Before"
+     },
+     {
+      "name": "after_value",
+      "type": "JSONB",
+      "nullable": true,
+      "comment": "After"
+     }
+    ],
+    "domain": "governance"
+   },
+   {
+    "name": "app_setting",
+    "full_name": "oit.app_setting",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "App settings (email delivery mode, dispatcher objects, simulator).",
+    "row_count": 1,
+    "primary_key": [
+     "key"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "key",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Setting key"
+     },
+     {
+      "name": "value",
+      "type": "JSONB",
+      "nullable": false,
+      "comment": "Setting value"
+     },
+     {
+      "name": "updated_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Last changed by"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Last changed at"
+     }
+    ],
+    "domain": "governance"
+   },
+   {
+    "name": "app_admin",
+    "full_name": "oit.app_admin",
+    "schema": "oit",
+    "store": "lakebase",
+    "comment": "In-app admin grants (the deployer is always an admin; admins grant and revoke others).",
+    "row_count": 0,
+    "primary_key": [
+     "email"
+    ],
+    "primary_key_source": "declared",
+    "columns": [
+     {
+      "name": "email",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Admin email (lower case)"
+     },
+     {
+      "name": "granted_by",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Granted by"
+     },
+     {
+      "name": "granted_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "comment": "Granted at"
+     },
+     {
+      "name": "reason",
+      "type": "TEXT",
+      "nullable": false,
+      "comment": "Why"
+     },
+     {
+      "name": "revoked_by",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Revoked by"
+     },
+     {
+      "name": "revoked_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "comment": "Revoked at"
+     },
+     {
+      "name": "revoke_reason",
+      "type": "TEXT",
+      "nullable": true,
+      "comment": "Why revoked"
+     }
+    ],
+    "domain": "governance"
+   }
+  ]
+ },
+ "totals": {
+  "uc_tables": 0,
+  "lakebase_tables": 15,
+  "uc_rows": 0,
+  "lakebase_rows": 3291
+ },
+ "domains": [
+  {
+   "id": "network",
+   "name": "Network & materials",
+   "summary": "Sites, the material master and approved suppliers (ERP master data).",
+   "tables": [
+    "oit.site",
+    "oit.supplier",
+    "oit.material"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 3,
+   "row_count": 49
+  },
+  {
+   "id": "inventory",
+   "name": "On-hand inventory",
+   "summary": "Live stock per site × material, the governed thresholds and the movement ledger.",
+   "tables": [
+    "oit.inventory_position",
+    "oit.inventory_threshold",
+    "oit.inventory_movement"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 3,
+   "row_count": 2811
+  },
+  {
+   "id": "alerts",
+   "name": "Alerts & email",
+   "summary": "Below-threshold alerts and the email outbox the Databricks SQL alerts deliver from.",
+   "tables": [
+    "oit.inventory_alert",
+    "oit.notification"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 2,
+   "row_count": 166
+  },
+  {
+   "id": "replenishment",
+   "name": "Replenishment",
+   "summary": "Requests from draft to purchase order to goods receipt.",
+   "tables": [
+    "oit.replenishment_request"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 1,
+   "row_count": 55
+  },
+  {
+   "id": "routing",
+   "name": "Responsibility routing",
+   "summary": "Who the respective person is for each site and category.",
+   "tables": [
+    "oit.contact",
+    "oit.site_responsibility"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 2,
+   "row_count": 42
+  },
+  {
+   "id": "governance",
+   "name": "Governance",
+   "summary": "Audit trail, activity feed, settings and in-app admins.",
+   "tables": [
+    "oit.activity_event",
+    "oit.audit_event",
+    "oit.app_setting",
+    "oit.app_admin"
+   ],
+   "layers": [
+    "lakebase"
+   ],
+   "store": "lakebase",
+   "table_count": 4,
+   "row_count": 168
+  }
+ ],
+ "relationships": [
+  {
+   "id": "rel-01",
+   "from": "oit.material.default_supplier_id",
+   "to": "oit.supplier.supplier_id",
+   "label": "default supplier",
+   "from_table": "oit.material",
+   "from_columns": [
+    "default_supplier_id"
+   ],
+   "to_table": "oit.supplier",
+   "to_columns": [
+    "supplier_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-02",
+   "from": "oit.site_responsibility.site_id",
+   "to": "oit.site.site_id",
+   "label": "at site",
+   "from_table": "oit.site_responsibility",
+   "from_columns": [
+    "site_id"
+   ],
+   "to_table": "oit.site",
+   "to_columns": [
+    "site_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-03",
+   "from": "oit.site_responsibility.contact_id",
+   "to": "oit.contact.contact_id",
+   "label": "responsible person",
+   "from_table": "oit.site_responsibility",
+   "from_columns": [
+    "contact_id"
+   ],
+   "to_table": "oit.contact",
+   "to_columns": [
+    "contact_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-04",
+   "from": "oit.inventory_position.site_id",
+   "to": "oit.site.site_id",
+   "label": "stocked at",
+   "from_table": "oit.inventory_position",
+   "from_columns": [
+    "site_id"
+   ],
+   "to_table": "oit.site",
+   "to_columns": [
+    "site_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-05",
+   "from": "oit.inventory_position.material_id",
+   "to": "oit.material.material_id",
+   "label": "of material",
+   "from_table": "oit.inventory_position",
+   "from_columns": [
+    "material_id"
+   ],
+   "to_table": "oit.material",
+   "to_columns": [
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-06",
+   "from": "oit.inventory_threshold.(site_id,material_id)",
+   "to": "oit.inventory_position.(site_id,material_id)",
+   "label": "thresholds of",
+   "from_table": "oit.inventory_threshold",
+   "from_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "to_table": "oit.inventory_position",
+   "to_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-07",
+   "from": "oit.inventory_movement.(site_id,material_id)",
+   "to": "oit.inventory_position.(site_id,material_id)",
+   "label": "moves stock of",
+   "from_table": "oit.inventory_movement",
+   "from_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "to_table": "oit.inventory_position",
+   "to_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-08",
+   "from": "oit.inventory_alert.(site_id,material_id)",
+   "to": "oit.inventory_position.(site_id,material_id)",
+   "label": "alerts on",
+   "from_table": "oit.inventory_alert",
+   "from_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "to_table": "oit.inventory_position",
+   "to_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-09",
+   "from": "oit.inventory_alert.request_id",
+   "to": "oit.replenishment_request.request_id",
+   "label": "replenished by",
+   "from_table": "oit.inventory_alert",
+   "from_columns": [
+    "request_id"
+   ],
+   "to_table": "oit.replenishment_request",
+   "to_columns": [
+    "request_id"
+   ],
+   "kind": "lakebase",
+   "enforced": false
+  },
+  {
+   "id": "rel-10",
+   "from": "oit.replenishment_request.(site_id,material_id)",
+   "to": "oit.inventory_position.(site_id,material_id)",
+   "label": "replenishes",
+   "from_table": "oit.replenishment_request",
+   "from_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "to_table": "oit.inventory_position",
+   "to_columns": [
+    "site_id",
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-11",
+   "from": "oit.replenishment_request.supplier_id",
+   "to": "oit.supplier.supplier_id",
+   "label": "ordered from",
+   "from_table": "oit.replenishment_request",
+   "from_columns": [
+    "supplier_id"
+   ],
+   "to_table": "oit.supplier",
+   "to_columns": [
+    "supplier_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-12",
+   "from": "oit.replenishment_request.alert_id",
+   "to": "oit.inventory_alert.alert_id",
+   "label": "raised for",
+   "from_table": "oit.replenishment_request",
+   "from_columns": [
+    "alert_id"
+   ],
+   "to_table": "oit.inventory_alert",
+   "to_columns": [
+    "alert_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-13",
+   "from": "oit.notification.alert_id",
+   "to": "oit.inventory_alert.alert_id",
+   "label": "emails about",
+   "from_table": "oit.notification",
+   "from_columns": [
+    "alert_id"
+   ],
+   "to_table": "oit.inventory_alert",
+   "to_columns": [
+    "alert_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-14",
+   "from": "oit.notification.request_id",
+   "to": "oit.replenishment_request.request_id",
+   "label": "emails about",
+   "from_table": "oit.notification",
+   "from_columns": [
+    "request_id"
+   ],
+   "to_table": "oit.replenishment_request",
+   "to_columns": [
+    "request_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-15",
+   "from": "oit.notification.site_id",
+   "to": "oit.site.site_id",
+   "label": "for site",
+   "from_table": "oit.notification",
+   "from_columns": [
+    "site_id"
+   ],
+   "to_table": "oit.site",
+   "to_columns": [
+    "site_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  },
+  {
+   "id": "rel-16",
+   "from": "oit.notification.material_id",
+   "to": "oit.material.material_id",
+   "label": "for material",
+   "from_table": "oit.notification",
+   "from_columns": [
+    "material_id"
+   ],
+   "to_table": "oit.material",
+   "to_columns": [
+    "material_id"
+   ],
+   "kind": "lakebase",
+   "enforced": true
+  }
+ ],
+ "architecture": {
+  "title": "On-hand Inventory Tracker on Databricks — plant systems to the responsible person's inbox",
+  "boundary": "Databricks",
+  "nodes": [
+   {
+    "id": "erp",
+    "label": "ERP",
+    "vendor": "Material master · POs · goods receipts",
+    "kind": "external",
+    "zone": "outside",
+    "col": 0,
+    "row": 0,
+    "logo": null,
+    "mono": "ERP",
+    "summary": "System of record for materials, suppliers and purchase orders (simulated in this demo).",
+    "facts": [
+     {
+      "label": "Tracker reads",
+      "value": "Material, supplier and plant master; goods receipts"
+     },
+     {
+      "label": "Tracker writes",
+      "value": "Approved replenishment → purchase order (simulated PO number)"
+     }
+    ],
+    "targets": [
+     "oit.material",
+     "oit.supplier",
+     "oit.replenishment_request"
+    ]
+   },
+   {
+    "id": "mes",
+    "label": "MES",
+    "vendor": "Goods issues to work orders",
+    "kind": "external",
+    "zone": "outside",
+    "col": 0,
+    "row": 1,
+    "logo": null,
+    "mono": "MES",
+    "summary": "Shop-floor consumption posted against released work orders (the plant-floor simulator stands in).",
+    "facts": [
+     {
+      "label": "Tracker reads",
+      "value": "Goods issues (consumption)"
+     },
+     {
+      "label": "Write-back",
+      "value": "No"
+     }
+    ],
+    "targets": [
+     "oit.inventory_movement"
+    ]
+   },
+   {
+    "id": "wms",
+    "label": "WMS",
+    "vendor": "Storage locations · cycle counts",
+    "kind": "external",
+    "zone": "outside",
+    "col": 0,
+    "row": 2,
+    "logo": null,
+    "mono": "WMS",
+    "summary": "Warehouse balances and cycle counts.",
+    "facts": [
+     {
+      "label": "Tracker reads",
+      "value": "Cycle counts, storage locations"
+     },
+     {
+      "label": "Write-back",
+      "value": "No"
+     }
+    ],
+    "targets": [
+     "oit.inventory_position",
+     "oit.inventory_movement"
+    ]
+   },
+   {
+    "id": "inbox",
+    "label": "Responsible people",
+    "vendor": "Planners · approvers · site directors",
+    "kind": "external",
+    "zone": "outside",
+    "col": 0,
+    "row": 3,
+    "logo": null,
+    "mono": "@",
+    "summary": "Each email goes to the person routed for the site and material category.",
+    "facts": [
+     {
+      "label": "Receives",
+      "value": "Below-threshold, escalation and replenishment emails"
+     }
+    ],
+    "targets": [
+     "oit.notification"
+    ]
+   },
+   {
+    "id": "lakebase",
+    "label": "Lakebase · oit",
+    "kind": "store",
+    "zone": "inside",
+    "col": 1,
+    "row": 0,
+    "lane": "lakebase",
+    "products": [
+     "lakebase"
+    ],
+    "tables": 15,
+    "rows": 3291,
+    "summary": "Operational store: positions, thresholds, ledger, alerts, requests and the email outbox."
+   },
+   {
+    "id": "uc",
+    "label": "Unity Catalog · onhand_inventory_lb",
+    "kind": "service",
+    "zone": "inside",
+    "col": 2,
+    "row": 0,
+    "products": [
+     "unity-catalog"
+    ],
+    "items": [
+     "onhand_inventory_lb.oit.v_email_dispatch"
+    ],
+    "summary": "The Lakebase database registered as a catalog — governed, read by the SQL warehouse."
+   },
+   {
+    "id": "alerts",
+    "label": "Databricks SQL alerts",
+    "kind": "service",
+    "zone": "inside",
+    "col": 3,
+    "row": 0,
+    "products": [
+     "unity-catalog"
+    ],
+    "items": [
+     "low-stock emails",
+     "replenishment emails"
+    ],
+    "summary": "One alert per email type, evaluated per batch by a one-time job run that emails the recipient."
+   },
+   {
+    "id": "app",
+    "label": "Databricks App",
+    "kind": "consumer",
+    "zone": "inside",
+    "col": 1,
+    "row": 1,
+    "products": [
+     "databricks-apps"
+    ],
+    "items": [
+     "Control Tower",
+     "On-hand Inventory",
+     "Alerts",
+     "Replenishment",
+     "Email Outbox",
+     "Simulator",
+     "Routing & Settings"
+    ],
+    "summary": "Assesses every movement against thresholds, routes emails, runs the replenishment workflow."
+   }
+  ],
+  "edges": [
+   {
+    "id": "arch-erp-lakebase",
+    "from": "erp",
+    "to": "lakebase",
+    "label": "master data + goods receipts",
+    "kind": "read"
+   },
+   {
+    "id": "arch-mes-lakebase",
+    "from": "mes",
+    "to": "lakebase",
+    "label": "goods issues",
+    "kind": "read"
+   },
+   {
+    "id": "arch-wms-lakebase",
+    "from": "wms",
+    "to": "lakebase",
+    "label": "cycle counts",
+    "kind": "read"
+   },
+   {
+    "id": "arch-app-lakebase",
+    "from": "app",
+    "to": "lakebase",
+    "label": "assess · alert · request",
+    "kind": "flow"
+   },
+   {
+    "id": "arch-lakebase-uc",
+    "from": "lakebase",
+    "to": "uc",
+    "label": "registered in UC (no copy)",
+    "kind": "flow"
+   },
+   {
+    "id": "arch-uc-alerts",
+    "from": "uc",
+    "to": "alerts",
+    "label": "warehouse reads the batch",
+    "kind": "flow"
+   },
+   {
+    "id": "arch-alerts-inbox",
+    "from": "alerts",
+    "to": "inbox",
+    "label": "email to the respective person",
+    "kind": "flow"
+   }
+  ]
+ }
+}

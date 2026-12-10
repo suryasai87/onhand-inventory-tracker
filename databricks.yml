@@ -1,0 +1,49 @@
+# =============================================================================
+# onhand-inventory-tracker — Declarative Automation Bundle (portable to any workspace)
+#
+#   Lakebase  ${var.lakebase_project}  branch production · database databricks_postgres · app schema `oit`
+#             (created by scripts/deploy.sh if missing; the app SP creates + owns schema `oit` on first start)
+#   UC        ${var.uc_catalog}        the Lakebase database registered in Unity Catalog (deploy.sh), read by the
+#                                      SQL warehouse — the SQL alerts that send the emails query it
+#   app       ${var.app_name}          FastAPI + React monolith (resources/app.yml)
+#
+#   scripts/deploy.sh [-t hosted] [-p profile] [--code-only]
+# =============================================================================
+bundle:
+  name: onhand_inventory_tracker
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - frontend/node_modules/**
+    - "**/__pycache__/**"
+    - "**/.pytest_cache/**"
+    - docs/screenshots/**
+
+variables:
+  app_name:
+    description: Databricks App name (also prefixes the SQL alerts and job runs the app creates)
+    default: onhand-inventory-tracker
+  lakebase_project:
+    description: Lakebase autoscale project (branch production holds the app schema)
+    default: onhand-inventory-tracker
+  uc_catalog:
+    description: UC catalog the Lakebase database is registered as (warehouse tier + email SQL alerts)
+    default: onhand_inventory_lb
+  warehouse_id:
+    description: SQL warehouse used by the email SQL alerts and the warehouse read tier (required)
+  platform_admins:
+    description: OPTIONAL extra bootstrap admins (comma-separated). The deployer is always an admin; more are granted in the app.
+    default: none
+  company:
+    description: Display name of the synthetic manufacturing network
+    default: Northbridge Life Sciences
+
+targets:
+  # Any workspace: pass the SQL warehouse (and optionally the catalog / project names) at deploy time, e.g.
+  #   databricks bundle deploy -t new_workspace -p <profile> --var warehouse_id=<id>
+  # or put them in a target of your own with the workspace host.
+  new_workspace:
+    default: true

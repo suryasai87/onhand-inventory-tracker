@@ -1,0 +1,61 @@
+# =============================================================================
+# Databricks App — FastAPI + React monolith (app/app.py serves /api/* and the built UI in app/static)
+#
+# Every OIT_* setting the backend reads (app/backend/core/config.py) is set here from bundle variables and resource
+# references, so another workspace/target gets its own project, catalog, warehouse and admins. The deployer is
+# always the first bootstrap admin; more admins are granted in the app (Settings › App admins).
+#
+# App resources (the app service principal is granted these on deploy):
+#   sql-warehouse   CAN_USE                 → OIT_WAREHOUSE_ID (email SQL alerts + warehouse read tier)
+#   postgres        CAN_CONNECT_AND_CREATE  on branch production / databricks-postgres — creates the SP's
+#                                            LAKEBASE_OAUTH_V1 role; the SP creates and owns schema `oit`
+# scripts/deploy.sh then grants the SP USE CATALOG / USE SCHEMA / SELECT on ${var.uc_catalog} (the SQL alerts run
+# as the SP and read the dispatch view through it). Never list user_api_scopes here (the app acts as its SP).
+# =============================================================================
+resources:
+  apps:
+    oit_app:
+      name: ${var.app_name}
+      description: "On-hand Inventory Tracker — assesses on-hand stock at manufacturing sites against thresholds, emails the responsible person via Databricks SQL alerts and runs the replenishment request workflow (Lakebase, synthetic data)"
+      source_code_path: ../app
+      config:
+        command: ["python", "app.py"]
+        env:
+          - name: OIT_APP_NAME
+            value: ${var.app_name}
+          - name: OIT_WAREHOUSE_ID
+            value_from: sql-warehouse
+          - name: OIT_LAKEBASE_PROJECT
+            value: ${var.lakebase_project}
+          - name: OIT_LAKEBASE_BRANCH
+            value: production
+          - name: OIT_LAKEBASE_ENDPOINT
+            value: primary
+          - name: OIT_LAKEBASE_DATABASE
+            value: databricks_postgres
+          - name: OIT_APP_SCHEMA
+            value: oit
+          - name: OIT_UC_CATALOG
+            value: ${var.uc_catalog}
+          - name: OIT_PLATFORM_ADMINS
+            value: "${workspace.current_user.userName},${var.platform_admins}"
+          - name: OIT_COMPANY
+            value: ${var.company}
+          - name: OIT_ALLOW_MUTATIONS
+            value: "true"
+          - name: OIT_DISPATCH_ENABLED
+            value: "true"
+          - name: OIT_SWEEP_INTERVAL_S
+            value: "120"
+      resources:
+        - name: sql-warehouse
+          description: Email SQL alerts and the warehouse read tier
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: postgres
+          description: Lakebase production branch — app schema oit
+          postgres:
+            branch: projects/${var.lakebase_project}/branches/production
+            database: projects/${var.lakebase_project}/branches/production/databases/databricks-postgres
+            permission: CAN_CONNECT_AND_CREATE
